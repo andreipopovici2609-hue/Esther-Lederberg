@@ -1,0 +1,88 @@
+*{box-sizing:border-box}
+.nascosto,[hidden]{display:none!important}
+body{margin:0;color:#101c29;background:#f4faff;font:17px/1.48 Arial,sans-serif}
+header,#barra,#risultati,.fila,.stato,#parziali{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid #c5ddec;padding:14px 5%}
+header i{display:inline-grid;place-items:center;background:lightskyblue;width:38px;border-radius:50%;font:italic bold 32px Georgia;margin-right:8px}
+main{width:min(1060px,93%);margin:30px auto 60px}
+button{color:#0a1a28;background:#99d9ff;border:1px solid #6abcf1;cursor:pointer;padding:11px 20px;font:bold 16px Arial;border-radius:12px}
+button:hover,.scelto{background:#62c0fc}
+:focus-visible,.scelto{outline:3px solid #135b9c;outline-offset:3px}
+#barra button,figure button{background:white;padding:8px 12px;font-size:14px}
+.copertina,.ritratto{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5%}
+.copertina{padding:4%;background:linear-gradient(115deg,white 24%,#c6eaff);border:1px solid #c6e3f6;border-radius:28px;overflow:hidden}
+small,.stato,.nota,figcaption,.vetrina span,#tempo{font: bold 13px/1.5 monospace;color:#275778}
+small,.stato{text-transform:uppercase;letter-spacing:1px}
+h1,h2{font:normal clamp(48px,7vw,87px)/.99 Georgia;letter-spacing:-.05em;margin:20px 0}
+h2{font-size:clamp(34px,4.5vw,53px);margin:12px 0 18px}
+h3{margin:12px 0 5px}
+em{color:#1674ad}
+.inizia{margin-top:8px;padding:16px 25px}
+.vetrina{position:relative;background:radial-gradient(#82bddc 1px,transparent 1.3px) center/18px 18px}
+.vetrina span{position:absolute;bottom:0;right:0;transform:rotate(-8deg);background:white;padding:8px 16px;box-shadow:0 4px 14px #29598326}
+.istruzioni,details{margin:20px 0}
+summary{cursor:pointer;color:#175581;font-weight:bold}
+.fumetto{background:white;border:1px solid #bedbeb;border-radius:22px 22px 22px 3px;padding:14px 20px;display:flex;gap:16px;align-items:center}
+.fumetto img{width:63px;height:63px;object-fit:cover;object-position:top;border-radius:50%}
+.fumetto b{display:block;color:#12639a}
+.banco{text-align:center;background:linear-gradient(#e9f6ffba,#d9effcaa),repeating-linear-gradient(90deg,transparent 0 23px,#afd1e4 24px),repeating-linear-gradient(transparent 0 23px,#afd1e4 24px);border:1px solid #bfdeef;padding:18px 8px;border-radius:22px}
+.fila{justify-content:center;gap:24px}
+.gruppo{display:grid;justify-items:center;gap:12px}
+.piastra{position:relative;width:min(245px,70vw);aspect-ratio:1;border-radius:50%;border:5px double #91b6cd;background:radial-gradient(circle at 30% 20%,#ffffff96,transparent 55%),#ffe6b645;box-shadow:inset 4px 6px 6px white,inset -4px -6px 9px #7299ae77,4px 10px 14px #16385924,0 3px 1px #759ab3}
+.piastra:before{content:"";position:absolute;inset:4%;border:2px solid #ffffffaf;border-radius:50%;border-right-color:#90b1c177;pointer-events:none}
+#campione .piastra{width:100%;transform:rotate(-13deg)}
+.cella{position:absolute;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;border-radius:50%;display:grid;place-items:center}
+.colonia:after{content:"";width:64%;height:64%;border-radius:49% 55% 48% 59%;background:radial-gradient(ellipse at 34% 26%,#fffdf3,#efe1bd 60%,#c9ac82);box-shadow:1px 2px 3px #89634266,inset 1px 1px 2px white;border:1px solid #c7b38c}
+.colonia:nth-child(3n):after{width:56%;height:60%;transform:rotate(46deg)}
+.colonia:nth-child(4n):after{width:72%;height:68%}
+.placca:after{background:#e2f2fa;box-shadow:inset 0 1px 4px #577585,0 0 0 5px #f7ebd2;border:1px dashed #92aebe}
+button.cella:hover{outline:2px solid #217db6;background:#ffffff4d}
+.cella.ok,.ok{outline:3px solid #176197;outline-offset:1px}
+#area-2 .cella:hover{cursor:zoom-in;scale:1.35;transform-origin:0 0;z-index:2}
+#velo{width:108px;aspect-ratio:1;border-radius:50%;color:white;background:repeating-linear-gradient(60deg,#223d59,#203956 3px,#325573 4px);border:5px double #a0bdd7;padding:0;box-shadow:0 6px 12px #11263944}
+.mobile{touch-action:none;cursor:grab;user-select:none;position:relative;z-index:3}
+.dest{cursor:pointer}
+#messaggio{margin:12px 0;font-weight:bold;min-height:26px}
+#avanti{margin:5px auto;display:block}
+.avviso{padding:10px 15px;background:#caebff;border-left:4px solid #2c80b8}
+.ritratto{align-items:start;margin:28px 0}
+figure{margin:0;text-align:center}
+figure img{display:block;width:100%;height:390px;object-fit:contain;background:#d6edfa;border-radius:20px}
+figcaption{margin:10px}
+#risultati{background:#c9ebff;padding:16px;border-radius:14px}
+#parziali{font-size:14px;margin:12px}
+@media(max-width:780px){
+.copertina,.ritratto{grid-template-columns:1fr;gap:14px}
+.vetrina{width:60%;margin:auto}
+.fila{gap:12px}
+.piastra{width:39vw}
+#area-1 .piastra{width:61vw}
+#velo{width:80px;order:3;font-size:14px}
+.gruppo{font-size:14px}
+body{font-size:16px}
+.fumetto img{display:none}
+}
+#comandi{text-align:center}
+#simboli{display:grid;grid-template-columns:55px repeat(6,min(10vw,54px));gap:5px;align-items:center;justify-content:center}
+#simboli button{padding:10px 0;font-size:19px}
+#simboli span{font-size:19px}
+#fuoco{accent-color:#2875ae;vertical-align:middle;width:min(280px,80%);margin:15px}
+#piastre{margin:18px 0}
+#impronta,button small,#vignette span{display:block}
+#impronta,#vignette span{font-size:26px}
+#area-3 .piastra{cursor:pointer}
+#area-3 .piastra:focus{outline:2px solid #1977b9}
+#ricordo,.dest{margin-top:18px}
+.dest{padding:12px;border:2px dashed #6ba5ca;border-radius:20px;display:grid;justify-items:center;gap:12px;width:42%}
+#area-4 .piastra{width:min(185px,30vw)}
+#area-5 .dest{width:29%;min-height:110px}
+#area-4 button,#area-5 button{max-width:min(100%,260px);padding:10px;line-height:1.35}
+.dest button:disabled{background:white;color:#162739;cursor:default}
+.esito{max-width:740px;margin:18px auto 0;font-weight:bold}
+@media(max-width:650px){
+#area-5 .dest{width:95%;min-height:58px;margin:0}
+#vignette,#schede{gap:7px;margin-bottom:12px}
+#area-4 button,#area-5 button{font-size:14px}
+#simboli{gap:2px}
+}
+.dest button:disabled{pointer-events:none}

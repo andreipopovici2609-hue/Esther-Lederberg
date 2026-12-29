@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esther Lederberg · Il mistero del fago λ</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><b><i>λ</i> Archivio di genetica</b>
+<div id="barra" class="nascosto"><span id="tempo">Bonus +<span id="bonus">30</span> · Serie <span id="serie">0</span></span><strong><span id="punti">0</span> pt</strong><button onclick="ricomincia()">Ricomincia</button></div></header>
+<main>
+<div id="home" class="schermata">
+<section class="copertina">
+<div><small>Esther Lederberg &nbsp; / &nbsp; Wisconsin, 1950</small>
+<h1 class="titolo">Il mistero<br>del fago <em>λ</em></h1>
+<p>Due ceppi batterici crescono separati. Quando si incontrano, sulla piastra appaiono strani vuoti. Che cosa si nasconde tra le colonie?</p>
+<button class="inizia" onclick="inizia()">Inizia l’indagine &nbsp; →</button>
+<p class="nota">5 livelli &nbsp; · &nbsp; circa 4 minuti &nbsp; · &nbsp; giocatore singolo</p></div>
+<div class="vetrina" aria-hidden="true"><div id="campione"><div class="piastra"></div></div><span>Fig. 01 &nbsp; / &nbsp; E. coli</span></div>
+</section>
+<div class="istruzioni"><h3>Come si gioca</h3>Leggi il fumetto di Esther, poi risolvi la prova. Puoi trascinare gli oggetti oppure selezionarli e toccare la destinazione.
+<details><summary>Punti e regole</summary>Ogni azione corretta vale 10 punti. Nello stesso livello ogni successo consecutivo aggiunge 2 punti al premio, fino a 20 per azione. Un errore costa 5 punti e interrompe la serie. Il punteggio resta sempre positivo o pari a zero. Per ogni livello hai 30 punti extra che diminuiscono di uno al secondo dalla prima risposta o dal primo oggetto posato. Puoi sempre finire la prova. Ricomincia azzera la partita.</details>
+<p class="nota">Simulazione didattica con dati illustrativi e dialoghi immaginari ispirati alla vita di Esther.</p></div>
+</div>
+
+<!-- Modifica liberamente le frasi. Lascia invariati id, class e data-* -->
+
+<!-- LIVELLO 1 -->
+<div id="livello-1" class="schermata nascosto">
+  <h2>La mutazione UV</h2>
+  <div class="fumetto">
+    <img src="esther2.jpg" alt="">
+    <div>
+      <b>Esther · 1 / 5</b>
+      «Sono nata nel Bronx nel 1922. In casa i soldi erano pochi e mi dicevano che la scienza non era per ragazze. Al Hunter College ho scelto la biochimica. Ora osserva con me queste colonie.»
+    </div>
+  </div>
+  <p id="istruzione1">W518 è una variante di E. coli K-12 ottenuta dopo esposizione ai raggi UV. Trascina la piastra sul lettore per aprire il confronto tra le due schede d’archivio.</p>
+  <div class="banco">
+    <div id="area-1">
+
+      <div id="archivio" class="fila">
+        <div class="gruppo"><b>K-12</b><div id="l1-griglia" class="piastra mobile" tabindex="0" role="button" aria-label="Piastra K-12"></div></div>
+        <button id="lettore">⌖ Lettore di schede</button>
+      </div>
+      <div id="confronto" hidden>
+        <p>Confronta le colonne. Tocca i due simboli di W518 diversi da quelli di K-12.</p>
+        <div id="simboli">
+          <b>K-12</b><span>◆</span><span>✦</span><span>◉</span><span>✧</span><span>◆</span><span>◉</span>
+          <b>W518</b>
+        </div>
+        <p class="nota">Differenze trovate · <span id="differenze">0</span> / 2</p>
+        <p id="errore1" hidden>I due simboli di questa colonna sono uguali. Riprova.</p>
+      </div>
+    </div>
+    <p class="esito" hidden>I simboli rappresentano differenze genetiche che non si vedono a occhio nudo. Le due righe sono un disegno semplificato.</p>
+  </div>
+</div>
+
+<!-- LIVELLO 2 -->
+<div id="livello-2" class="schermata nascosto">
+  <h2>Il risultato inatteso</h2>
+  <div class="fumetto">
+    <img src="esther2.jpg" alt="">
+    <div>
+      <b>Esther · 2 / 5</b>
+      «Nel 1946 ho conseguito il master a Stanford. In Wisconsin, mentre lavoravo al dottorato, ho visto qualcosa di inatteso. A volte una scoperta nasce proprio da ciò che sembra un errore.»
+    </div>
+  </div>
+  <p>Muovi il cursore finché le piastre sono nitide. Poi individua i tre vuoti dal bordo chiaro. Si chiamano placche di lisi e indicano zone in cui le cellule si sono rotte.</p>
+  <div class="banco">
+    <div id="area-2">
+
+      <label for="fuoco">Messa a fuoco</label>
+      <input id="fuoco" type="range" min="0" max="100" value="0" oninput="mettiAFuoco()">
+      <b id="sfocato">Regola la lente</b>
+      <b id="nitido" hidden>Immagine nitida · Cerca le placche</b>
+      <div id="piastre" class="fila" inert>
+        <div class="gruppo"><b>K-12</b><div class="piastra"></div></div>
+        <div class="gruppo"><b>W518</b><div class="piastra"></div></div>
+        <div class="gruppo"><b>K-12 + W518</b><div class="piastra" id="mista"></div></div>
+      </div>
+      <p class="nota">Placche trovate · <span id="placche">0</span> / 3</p>
+      <p id="errore2" hidden>Qui la colonia è integra. Cerca un centro chiaro.</p>
+    </div>
+    <p class="esito" hidden>Le placche compaiono solo nella miscela. Uno dei due ceppi porta un virus che può colpire l’altro.</p>
+  </div>
+</div>
+
+<!-- LIVELLO 3 -->
+<div id="livello-3" class="schermata nascosto">
+  <h2>Il virus misterioso</h2>
+  <div class="fumetto">
+    <img src="esther2.jpg" alt="">
+    <div>
+      <b>Esther · 3 / 5</b>
+      «Nel 1952 Joshua e io abbiamo pubblicato il replica plating. Il velluto funziona come un timbro e conserva la disposizione delle colonie. Usiamolo per rileggere gli indizi di due anni prima.»
+    </div>
+  </div>
+  <p>Il velluto conserva la posizione delle colonie. Usa le due mappe per ricostruire gli indizi.</p>
+  <div class="banco">
+    <div id="area-3">
+
+      <p class="avviso" id="avviso"><b>Ricorda le tre posizioni!</b> Dopo aver selezionato gli aloni, dovrai ritrovare le tre colonie sull’originale a memoria.</p>
+      <p id="passo1">Trascina il velluto sulla piastra originale.</p>
+      <p id="passo2" hidden>Hai preso l’impronta. Trascina il velluto sulla replica.</p>
+      <p id="passo3" hidden>Tocca i tre aloni sulla replica e memorizza le posizioni.</p>
+      <p id="passo4" hidden>Osserva i cerchi blu. Quando sei pronto nascondi la replica.</p>
+      <p id="passo5" hidden>Ritrova le tre posizioni sull’originale.</p>
+      <div class="fila">
+        <div class="gruppo"><b>Originale</b><div id="originale" class="piastra"></div></div>
+        <button id="velo" class="mobile">Velluto<span hidden id="impronta">⠿ ⠿</span></button>
+        <div class="gruppo" id="copia"><b>Replica · sfondo W518</b><div id="replica" class="piastra"></div></div>
+      </div>
+      <button id="ricordo" hidden onclick="memoria()">Ho memorizzato le posizioni</button>
+      <div id="domanda" hidden>
+        <p>Le tre colonie cerchiate nell’archivio erano K-12. Gli aloni erano sullo sfondo di W518. Da quale ceppo proveniva λ?</p>
+        <button onclick="errore('sensibile')">W518</button>
+        <button onclick="corretto(); completaLivello()">K-12</button>
+      </div>
+      <p id="ordine" hidden>Segui l’ordine indicato sopra le piastre.</p>
+      <p id="errore3" hidden>Riprova in un’altra posizione.</p>
+      <p id="sensibile" hidden>W518 era il ceppo sensibile. Quale ceppo si trovava nei punti cerchiati?</p>
+    </div>
+    <p class="esito" hidden>K-12 ospitava λ e poteva liberarlo. Le cellule sensibili di W518 subivano la lisi.</p>
+  </div>
+</div>
+
+<!-- LIVELLO 4 -->
+<div id="livello-4" class="schermata nascosto">
+  <h2>I sopravvissuti</h2>
+  <div class="fumetto">
+    <img src="esther2.jpg" alt="">
+    <div>
+      <b>Esther · 4 / 5</b>
+      «Nel 1950 ho descritto il fago λ, un virus dei batteri. Ma tra le cellule di W518 ne ho trovate alcune ancora vive. Che cosa avevano in comune con K-12?»
+    </div>
+  </div>
+  <p>Trascina ogni scheda sull’esito che prevedi per un nuovo incontro con lo stesso fago. Una delle due categorie accoglie due schede.</p>
+  <div class="banco">
+    <div id="area-4">
+
+      <div class="fila" id="schede">
+        <button class="mobile" data-meta="integre">K-12<small>Ospita già λ ed è immune</small></button>
+        <button class="mobile" data-meta="lisi">W518 iniziale<small>È sensibile a λ</small></button>
+        <button class="mobile" data-meta="integre">W518 sopravvissuto<small>Ha acquisito immunità a λ</small></button>
+      </div>
+      <div class="fila">
+        <div class="dest" id="lisi"><b>Lisi</b><div class="piastra"></div></div>
+        <div class="dest" id="integre"><b>Cellule integre</b><div class="piastra"></div></div>
+      </div>
+      <p hidden id="errore4">Le cellule sensibili sono vulnerabili. Le cellule immuni sono protette dallo stesso fago.</p>
+    </div>
+    <p class="esito" hidden>I sopravvissuti studiati erano lisogeni. Ospitavano λ ed erano immuni a una nuova infezione dello stesso tipo.</p>
+  </div>
+</div>
+
+<!-- LIVELLO 5 -->
+<div id="livello-5" class="schermata nascosto">
+  <h2>Il segreto del DNA</h2>
+  <div class="fumetto">
+    <img src="esther2.jpg" alt="">
+    <div>
+      <b>Esther · 5 / 5</b>
+      «A Stanford ho diretto un centro dedicato ai plasmidi, piccole molecole di DNA. Anche λ ci ha insegnato qualcosa sul DNA. E se il virus fosse rimasto dentro la cellula?»
+    </div>
+  </div>
+  <p>Ricomponi le tre vignette in ordine cronologico. Trascina ogni tessera nel riquadro giusto. Il DNA di λ integrato nel cromosoma si chiama profago.</p>
+  <div class="banco">
+    <div id="area-5">
+
+      <div class="fila" id="vignette">
+        <button class="mobile" data-meta="prima"><span>λ</span>Il DNA di λ si integra nel cromosoma.</button>
+        <button class="mobile" data-meta="seconda"><span>◎</span>La cellula copia il cromosoma insieme al profago.</button>
+        <button class="mobile" data-meta="terza"><span>◉ ◉</span>Le due cellule figlie ereditano il profago.</button>
+      </div>
+      <div class="fila">
+        <div class="dest" id="prima"><b>01 · Inizio</b></div>
+        <div class="dest" id="seconda"><b>02 · Poi</b></div>
+        <div class="dest" id="terza"><b>03 · Infine</b></div>
+      </div>
+      <p hidden id="errore5">Riprova. Prima della divisione la cellula deve avere due copie del cromosoma.</p>
+    </div>
+    <p class="esito" hidden>Il profago passa a entrambe le figlie. È il segreto della lisogenia. Il DNA virale può restare nella cellula senza distruggerla.</p>
+  </div>
+</div>
+
+<div id="comandi" hidden>
+  <p id="messaggio" role="status"></p>
+  <p id="premio" hidden>Bonus tempo +<span id="extra"></span></p>
+  <button id="avanti" hidden onclick="avviaLivello(livello + 1)">
+    <span id="prossimo">Prossimo livello →</span>
+    <span id="fine">Vedi il riepilogo →</span>
+  </button>
+</div>
+<div id="finale" class="schermata nascosto">
+<small>Indagine conclusa &nbsp; / &nbsp; 5 su 5</small>
+<h2>Il mistero è risolto.</h2>
+<div id="risultati">
+  <strong><span id="punti-finali"></span> punti</strong>
+  <span>Tempo <span id="durata"></span> · Errori <span id="errori"></span> · Serie migliore <span id="record"></span></span>
+</div>
+<div id="parziali">
+  <b>Livello 1 · <span></span> pt</b>
+  <b>Livello 2 · <span></span> pt</b>
+  <b>Livello 3 · <span></span> pt</b>
+  <b>Livello 4 · <span></span> pt</b>
+  <b>Livello 5 · <span></span> pt</b>
+</div>
+<section class="ritratto"><article>
+<small>1922 — 2006</small><h2>Esther Miriam Lederberg</h2>
+<p>Nata Esther Zimmer nel Bronx, crebbe in una famiglia con poche risorse. Al Hunter College scelse le scienze. Nel 1946 conseguì un master a Stanford e sposò Joshua Lederberg. Nel 1950 ottenne il dottorato in Wisconsin.</p>
+<p>Fu Esther a riconoscere in quelle strane zone vuote la traccia di un virus. La sua scoperta del fago λ aprì una strada per capire come i geni possano attivarsi o restare silenziosi. Nel 1952 pubblicò con Joshua il lavoro sul <i>replica plating</i>. Studiò anche il fattore F, coinvolto nello scambio di DNA tra batteri.</p>
+<h3>Una scoperta rimasta nell’ombra</h3>
+<p>Nel 1958 Joshua condivise il Nobel per la medicina per gli studi sulla ricombinazione e sull’organizzazione del materiale genetico nei batteri. La scoperta di λ aveva una storia distinta. Esther, pur firmando lavori fondamentali, ricevette molta meno visibilità e incontrò ostacoli nella carriera accademica.</p>
+<p>Dopo il divorzio nel 1967, proseguì le sue ricerche a Stanford. Dal 1976 al 1985 diresse il Plasmid Reference Center. Nel 1993 la storica Margaret Rossiter chiamò <b>effetto Matilda</b> la tendenza a sottovalutare il contributo delle donne alla scienza.</p>
+</article>
+
+  <div>
+    <figure id="foto1">
+      <img src="esther1.jpg" alt="Esther Lederberg in laboratorio">
+      <figcaption>1 / 2 · Esther Lederberg in laboratorio</figcaption>
+    </figure>
+    <figure id="foto2" hidden>
+      <img src="esther2.jpg" alt="Ritratto di Esther Lederberg">
+      <figcaption>2 / 2 · Ritratto di Esther Lederberg</figcaption>
+    </figure>
+  </div>
+</section>
+<button onclick="ricomincia()">Gioca ancora ↻</button>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
